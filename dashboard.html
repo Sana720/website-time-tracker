@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Tracker Pro Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">⏱️</span>
+        <h2>Tracker Pro</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="active">📊 Overview</a>
+        <a href="#" id="settings-link">⚙️ Licensing</a>
+      </nav>
+      <div class="license-promo-card" id="license-promo-card">
+        <h3>Upgrade to Pro</h3>
+        <p>Unlock custom projects, Toggl integration, and CSV reports.</p>
+        <a href="https://saahmed.gumroad.com/l/kycbzoj" target="_blank" class="upgrade-btn">Get License Key</a>
+      </div>
+      <div class="pro-active-card hidden" id="pro-active-card">
+        <p class="status">✓ Pro Active</p>
+        <p id="pro-email" class="email">user@domain.com</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="main-header">
+        <h1>Overview</h1>
+        <div class="header-actions">
+          <button id="export-csv-btn" class="export-btn">📥 Export CSV (Pro)</button>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Tracked Time</h3>
+          <p id="total-time-val">0h 0m</p>
+        </div>
+        <div class="stat-card">
+          <h3>Tracked Sites</h3>
+          <p id="tracked-count-val">0</p>
+        </div>
+      </section>
+
+      <!-- Visual Breakdown -->
+      <section class="breakdown-section">
+        <h3>Domain Breakdown</h3>
+        <div class="chart-container" id="chart-container">
+          <!-- Dynamic progress bars and stats -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Licensing Modal -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Licensing</h2>
+          <button id="close-modal-btn" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group" id="license-input-group">
+            <label for="license-key-input">Enter Gumroad License Key:</label>
+            <input type="text" id="license-key-input" placeholder="GUM-XXXX-XXXX">
+            <button id="verify-btn" class="primary-btn">Activate Pro</button>
+          </div>
+          <div class="form-group hidden" id="license-active-group">
+            <p>Active Account: <span id="license-email">user@domain.com</span></p>
+            <button id="deactivate-btn" class="danger-btn">Deactivate Key</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="license-manager.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
